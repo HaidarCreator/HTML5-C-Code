@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" id="prism-theme">
+    <style>
+      :root {
+        /* Dark Theme Variables (Default) */
+        --bg-editor: #1e1e1e;
+        --fg-editor: #d4d4d4;
+        
+        --bg-sidebar: #252526;
+        --fg-sidebar: #d4d4d4;
+        
+        --bg-activitybar: #333333;
+        --fg-activitybar: #858585;
+        --fg-activitybar-active: #ffffff;
+        
+        --bg-statusbar: #007acc;
+        --fg-statusbar: #ffffff;
+        
+        --bg-tabs: #2d2d2d;
+        --fg-tabs: #858585;
+        --bg-tabs-active: #1e1e1e;
+        --fg-tabs-active: #ffffff;
+        
+        --bg-panel: #1e1e1e;
+        --fg-panel: #d4d4d4;
+        
+        --bg-input: #3c3c3c;
+        --fg-input: #cccccc;
+        --border-input: #3c3c3c;
+        
+        --bg-list-hover: #2a2d2e;
+        --bg-list-active: #37373d;
+        --bg-selection: #264f78;
+        
+        --border: #333333;
+        --accent: #007acc;
+        --accent-fg: #ffffff;
+        
+        --error: #f14c4c;
+        --warning: #cca700;
+        --success: #89d185;
+        --info: #4fc1ff;
+        
+        --caret: #ffffff;
+        --bg-gutter: var(--bg-editor);
+        --fg-gutter: #858585;
+        
+        --bg-scrollbar: #333333;
+        --bg-scrollbar-thumb: #474747;
+        --bg-scrollbar-hover: #5a5a5a;
+
+        --bg-preview-header: #252526;
+        --fg-preview-header: #858585;
+        --bg-preview-body: #ffffff;
+
+        --bg-terminal: #0c0c0c;
+        --fg-terminal: #cccccc;
+      }
+
+      .theme-light {
+        --bg-editor: #ffffff;
+        --fg-editor: #333333;
+        
+        --bg-sidebar: #f3f3f3;
+        --fg-sidebar: #616161;
+        
+        --bg-activitybar: #2c2c2c;
+        --fg-activitybar: #ffffff80;
+        --fg-activitybar-active: #ffffff;
+        
+        --bg-statusbar: #007acc;
+        --fg-statusbar: #ffffff;
+        
+        --bg-tabs: #ececec;
+        --fg-tabs: #616161;
+        --bg-tabs-active: #ffffff;
+        --fg-tabs-active: #333333;
+        
+        --bg-panel: #f3f3f3;
+        --fg-panel: #333333;
+        
+        --bg-input: #ffffff;
+        --fg-input: #333333;
+        --border-input: #cecece;
+        
+        --bg-list-hover: #e8e8e8;
+        --bg-list-active: #dbe5f1;
+        --bg-selection: #add6ff;
+        
+        --border: #e5e5e5;
+        --accent: #007acc;
+        --accent-fg: #ffffff;
+        
+        --error: #cd3131;
+        --warning: #bf8803;
+        --success: #388a34;
+        --info: #007acc;
+        
+        --caret: #333333;
+        --bg-gutter: #ffffff;
+        --fg-gutter: #237893;
+
+        --bg-scrollbar: #f3f3f3;
+        --bg-scrollbar-thumb: #c1c1c1;
+        --bg-scrollbar-hover: #a6a6a6;
+
+        --bg-preview-header: #f3f3f3;
+        --fg-preview-header: #616161;
+        --bg-preview-body: #ffffff;
+
+        --bg-terminal: #f3f3f3;
+        --fg-terminal: #333333;
+      }
+
+      body { 
+        margin: 0; 
+        padding: 0; 
+        background-color: var(--bg-editor); 
+        color: var(--fg-editor); 
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+        overflow: hidden; 
+        transition: background-color 0.2s, color 0.2s;
+      }
+
+      #root { height: 100vh; display: flex; flex-direction: column; }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar { width: 10px; height: 10px; }
+      ::-webkit-scrollbar-track { background: var(--bg-scrollbar); }
+      ::-webkit-scrollbar-thumb { background: var(--bg-scrollbar-thumb); }
+      ::-webkit-scrollbar-thumb:hover { background: var(--bg-scrollbar-hover); }
+      
+      .editor-font {
+        font-family: 'Fira Code', 'Cascadia Code', Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace !important;
+      }
+
+      pre[class*="language-"] {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        overflow: hidden !important;
+      }
+
+      .theme-transition {
+        transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+      }
+
+      /* Tailored utility overrides for CSS variables */
+      .bg-editor { background-color: var(--bg-editor); }
+      .text-editor { color: var(--fg-editor); }
+      .bg-sidebar { background-color: var(--bg-sidebar); }
+      .border-theme { border-color: var(--border); }
+      .bg-accent { background-color: var(--accent); }
+      .text-accent { color: var(--accent); }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "prettier/standalone": "https://esm.sh/prettier@3.2.5/standalone",
+    "prettier/parser-babel": "https://esm.sh/prettier@3.2.5/plugins/babel",
+    "prettier/parser-html": "https://esm.sh/prettier@3.2.5/plugins/html",
+    "prettier/parser-postcss": "https://esm.sh/prettier@3.2.5/plugins/postcss",
+    "prettier/estree": "https://esm.sh/prettier@3.2.5/plugins/estree",
+    "prettier/": "https://esm.sh/prettier@^3.7.4/",
+    "jszip": "https://esm.sh/jszip@3.10.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="theme-dark">
+    <div id="root"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>

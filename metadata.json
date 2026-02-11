@@ -1,0 +1,8 @@
+{
+  "name": "Professional Code Studio",
+  "description": "A high-performance Visual Studio Code clone built with React and Tailwind, featuring a file system, syntax-highlighted editor, and integrated development tools.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
